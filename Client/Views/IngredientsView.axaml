@@ -1,0 +1,81 @@
+
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:Client.ViewModels"
+             xmlns:dto="using:Client.DTOs"
+             mc:Ignorable="d"
+             d:DesignWidth="1920"
+             d:DesignHeight="1080"
+             x:Class="Client.Views.IngredientsView"
+             x:DataType="vm:IngredientsViewModel">
+
+    <Design.DataContext>
+        <vm:IngredientsViewModel />
+    </Design.DataContext>
+
+    <StackPanel>
+        <TextBlock Classes="pageTitle"
+                   Text="{Binding PageTitle}" />
+
+        <TextBox Text="{Binding SearchValue}"
+                 PlaceholderText="Sök efter råvara"
+                 HorizontalAlignment="Left"
+                 Width="400"
+                 Padding="10"
+                 FontSize="18">
+            <TextBox.KeyBindings>
+                <KeyBinding Command="{Binding SearchCommand}"
+                            Gesture="Enter" />
+            </TextBox.KeyBindings>
+        </TextBox>
+
+        <Button HorizontalAlignment="Left"
+                Classes="form"
+                Margin="10"
+                Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).GoToAddIngredientCommand}">
+            <Label Content="Lägg till råvara" />
+        </Button>
+
+        <Border BorderBrush="White"
+                BorderThickness="0 0 0 1"
+                Padding="0 30 0 5">
+
+            <Grid ColumnDefinitions="100,180,200,150,150,200,*">
+                <Label Grid.Column="0" Content="ID" />
+                <Label Grid.Column="1" Content="Artikelnummer" />
+                <Label Grid.Column="2" Content="Råvara" />
+                <Label Grid.Column="3" Content="Minimilager" />
+                <Label Grid.Column="4" Content="Pris/kg" />
+                <Label Grid.Column="5" Content="Leverantör" />
+                <Label Grid.Column="6" Content="Ändra" />
+            </Grid>
+        </Border>
+
+        <ItemsControl ItemsSource="{Binding Ingredients}"
+                      Margin="0 10 0 0">
+
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="dto:IngredientListDTO">
+                    <Grid ColumnDefinitions="100,180,200,150,150,200,*">
+                        <Label Grid.Column="0" Content="{Binding Id}" />
+                        <Label Grid.Column="1" Content="{Binding ItemNumber}" />
+                        <Label Grid.Column="2" Content="{Binding IngredientName}" />
+                        <Label Grid.Column="3" Content="{Binding MinStock}" />
+                        <Label Grid.Column="4" Content="{Binding Price}" />
+                        <Label Grid.Column="5" Content="{Binding SupplierName}" />
+
+                        <Button Grid.Column="6"
+                                Classes="form"
+                                Content="Redigera"
+                                HorizontalAlignment="Left"
+                                Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).GoToEditIngredientCommand}"
+                                CommandParameter="{Binding Id}" />
+                    </Grid>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+    </StackPanel>
+</UserControl>

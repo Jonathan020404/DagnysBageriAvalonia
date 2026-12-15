@@ -1,0 +1,103 @@
+
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:Client.ViewModels"
+             xmlns:dto="using:Client.DTOs"
+             mc:Ignorable="d"
+             d:DesignWidth="800"
+             d:DesignHeight="450"
+             x:Class="Client.Views.AddIngredientView"
+             x:DataType="vm:AddIngredientViewModel">
+
+    <Design.DataContext>
+        <vm:AddIngredientViewModel />
+    </Design.DataContext>
+
+    <StackPanel>
+        <TextBlock Classes="pageTitle"
+                   Text="{Binding PageTitle}" />
+
+        <Border HorizontalAlignment="Center"
+                Padding="0 30">
+            <StackPanel>
+                <Grid RowSpacing="10"
+                      ColumnSpacing="10"
+                      ColumnDefinitions="200,*"
+                      RowDefinitions="Auto,Auto,Auto,Auto,Auto">
+
+                    <Label Classes="form"
+                           HorizontalAlignment="Right"
+                           Content="Artikelnummer" />
+
+                    <Label Classes="form" Grid.Row="1"
+                           HorizontalAlignment="Right"
+                           Content="Råvara" />
+
+                    <Label Classes="form" Grid.Row="2"
+                           HorizontalAlignment="Right"
+                           Content="Minimilager (kg)" />
+
+                    <Label Classes="form" Grid.Row="3"
+                           HorizontalAlignment="Right"
+                           Content="Pris/kg" />
+
+                    <Label Classes="form" Grid.Row="4"
+                           HorizontalAlignment="Right"
+                           Content="Leverantör" />
+
+                    <TextBox Grid.Column="1"
+                             Text="{Binding ItemNumber}"
+                             MinWidth="250" />
+
+                    <TextBox Grid.Column="1" Grid.Row="1"
+                             Text="{Binding IngredientName}"
+                             MinWidth="250" />
+
+                    <TextBox Grid.Column="1" Grid.Row="2"
+                             Text="{Binding MinStock}"
+                             MinWidth="250" />
+
+                    <TextBox Grid.Column="1" Grid.Row="3"
+                             Text="{Binding Price}"
+                             MinWidth="250" />
+
+                    <ComboBox Grid.Column="1" Grid.Row="4"
+                              ItemsSource="{Binding Suppliers}"
+                              SelectedValue="{Binding SelectedSupplierId, Mode=TwoWay}"
+                              MinWidth="250"
+                              PlaceholderText="Välj leverantör">
+
+                        <ComboBox.SelectedValueBinding>
+                            <Binding Path="Id" />
+                        </ComboBox.SelectedValueBinding>
+
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="dto:SupplierListDTO">
+                                <TextBlock Text="{Binding SupplierName}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                </Grid>
+
+                <StackPanel Spacing="20"
+                            Margin="0 30 0 0"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Center">
+
+                    <Button Classes="form"
+                            Command="{Binding SaveCommand}">
+                        <Label Content="Spara" />
+                    </Button>
+
+                    <Button Classes="form"
+                            Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).GoToIngredientsCommand}">
+                        <Label Content="Avbryt" />
+                    </Button>
+
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

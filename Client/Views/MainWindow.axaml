@@ -1,0 +1,55 @@
+
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:Client.ViewModels"
+        mc:Ignorable="d"
+        d:DesignWidth="1920"
+        d:DesignHeight="1080"
+        Height="900"
+        Width="1400"
+        x:Class="Client.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="Mormor Dagnys Bageri">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel />
+    </Design.DataContext>
+
+    <Panel>
+        <Grid ColumnDefinitions="Auto,*"
+              Background="{DynamicResource BackgroundColor}">
+
+            <Border Padding="10"
+                    Background="{DynamicResource PrimaryBackgroundGradient}">
+
+                <StackPanel Spacing="10" Width="220">
+
+                    <TextBlock Text="Mormor Dagnys Bageri"
+                               FontSize="26"
+                               TextWrapping="Wrap"
+                               Margin="10"
+                               Foreground="{DynamicResource ForegroundColor}" />
+
+                    <Button Command="{Binding GoToHomeCommand}">
+                        <Label Content="Hem" />
+                    </Button>
+
+                    <Button Command="{Binding GoToSuppliersCommand}">
+                        <Label Content="Leverantörer" />
+                    </Button>
+
+                    <Button Command="{Binding GoToIngredientsCommand}">
+                        <Label Content="Råvaror" />
+                    </Button>
+
+                </StackPanel>
+            </Border>
+
+            <ContentControl Grid.Column="1"
+                            Padding="20"
+                            Content="{Binding CurrentView}" />
+        </Grid>
+    </Panel>
+</Window>

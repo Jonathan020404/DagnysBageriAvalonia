@@ -1,0 +1,106 @@
+
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:Client.ViewModels"
+             mc:Ignorable="d"
+             d:DesignWidth="800"
+             d:DesignHeight="450"
+             x:Class="Client.Views.AddSupplierView"
+             x:DataType="vm:AddSupplierViewModel">
+
+    <Design.DataContext>
+        <vm:AddSupplierViewModel />
+    </Design.DataContext>
+
+    <StackPanel>
+        <TextBlock Classes="pageTitle"
+                   Text="{Binding PageTitle}" />
+
+        <Border HorizontalAlignment="Center"
+                Padding="0 30">
+
+            <StackPanel>
+                <Grid RowSpacing="10"
+                      ColumnSpacing="10"
+                      ColumnDefinitions="200,*"
+                      RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+
+                    <Label Classes="form"
+                           HorizontalAlignment="Right"
+                           Content="Leverantör" />
+
+                    <Label Classes="form" Grid.Row="1"
+                           HorizontalAlignment="Right"
+                           Content="Kontaktperson" />
+
+                    <Label Classes="form" Grid.Row="2"
+                           HorizontalAlignment="Right"
+                           Content="Telefon" />
+
+                    <Label Classes="form" Grid.Row="3"
+                           HorizontalAlignment="Right"
+                           Content="E-post" />
+
+                    <Label Classes="form" Grid.Row="4"
+                           HorizontalAlignment="Right"
+                           Content="Adress" />
+
+                    <Label Classes="form" Grid.Row="5"
+                           HorizontalAlignment="Right"
+                           Content="Postnummer" />
+
+                    <Label Classes="form" Grid.Row="6"
+                           HorizontalAlignment="Right"
+                           Content="Stad" />
+
+                    <TextBox Grid.Column="1"
+                             Text="{Binding SupplierName}"
+                             MinWidth="250" />
+
+                    <TextBox Grid.Column="1" Grid.Row="1"
+                             Text="{Binding ContactPerson}"
+                             MinWidth="250" />
+
+                    <TextBox Grid.Column="1" Grid.Row="2"
+                             Text="{Binding Phone}"
+                             MinWidth="250" />
+
+                    <TextBox Grid.Column="1" Grid.Row="3"
+                             Text="{Binding Email}"
+                             MinWidth="250" />
+
+                    <TextBox Grid.Column="1" Grid.Row="4"
+                             Text="{Binding AddressLine}"
+                             MinWidth="250" />
+
+                    <TextBox Grid.Column="1" Grid.Row="5"
+                             Text="{Binding PostalCode}"
+                             MinWidth="250" />
+
+                    <TextBox Grid.Column="1" Grid.Row="6"
+                             Text="{Binding City}"
+                             MinWidth="250" />
+                </Grid>
+
+                <StackPanel Spacing="20"
+                            Margin="0 30 0 0"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Center">
+
+                    <Button Classes="form"
+                            Command="{Binding SaveCommand}">
+                        <Label Content="Spara" />
+                    </Button>
+
+                    <Button Classes="form"
+                            Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).GoToSuppliersCommand}">
+                        <Label Content="Avbryt" />
+                    </Button>
+
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>
