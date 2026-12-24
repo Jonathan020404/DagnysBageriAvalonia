@@ -8,8 +8,8 @@
   <SolidColorBrush x:Key="Confirm" Color="{DynamicResource ConfirmColor}" />
 
   <LinearGradientBrush x:Key="PrimaryBackgroundGradient" StartPoint="0% 0%" EndPoint="100% 0%">
-    <GradientStop Offset="0" Color="#04041F"/>
-    <GradientStop Offset="1" Color="#151E3E"/>
+    <GradientStop Offset="0" Color="#1F1F04"/>
+    <GradientStop Offset="1" Color="#696825"/>
   </LinearGradientBrush>
 
   <LinearGradientBrush x:Key="WarningPopUpGradient" StartPoint="0% 0%" EndPoint="0% 100%">
